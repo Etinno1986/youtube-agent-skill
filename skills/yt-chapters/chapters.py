@@ -25,6 +25,25 @@ STOP = set("the a an of for to in on and or is are was were be been with this th
 def keywords(text):
     return {w for w in re.findall(r"[a-z']{4,}", text.lower()) if w not in STOP}
 
+LEAD = re.compile(r"^(?:\s*(?:so|okay|ok|now|and|alright|right|um+|uh+|first(?:ly)?|second(?:ly)?|third(?:ly)?|"
+                  r"next|then|finally|lastly|last|also|step \w+|number \w+|part \w+|"
+                  r"let'?s (?:talk about|look at|get into|move on to)|moving on(?: to)?|"
+                  r"(?:the )?next (?:thing|one|step)(?: is)?|"
+                  r"(?:today )?(?:we're|we are|i'm|i am) (?:going to|gonna) (?:talk about|look at|cover))[\s,:.-]+)+", re.I)
+INLINE_FILLER = re.compile(r",?\s*\b(?:um+|uh+|er+|you know|i mean|like,|basically|actually)\b,?", re.I)
+
+def phrase_title(text, limit=48):
+    """A draft title from the section's own opening sentence, minus the transition words.
+
+    Keyword lists read like word salad ("Week Talks Nobody"); the first sentence of a section is
+    usually the narrator announcing it, which is most of a usable chapter title already."""
+    first = re.split(r"(?<=[.!?])\s", text.strip(), maxsplit=1)[0]
+    first = LEAD.sub("", INLINE_FILLER.sub("", first)).strip(" ,.-!?:;")
+    if len(first) < 4: return None
+    if len(first) > limit:
+        first = first[:limit].rsplit(" ", 1)[0]
+    return first[0].upper() + first[1:]
+
 def mmss(t):
     t = int(t); h, m, s = t // 3600, (t % 3600) // 60, t % 60
     return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
@@ -59,7 +78,7 @@ def main():
         text = " ".join(c[2] for c in cues if c[0] >= t and c[1] <= end)
         kw = [w for w in keywords(text)]
         kw.sort(key=lambda w: -text.lower().count(w))
-        title = " ".join(w.capitalize() for w in kw[:3]) or "Section"
+        title = phrase_title(text) or " ".join(w.capitalize() for w in kw[:3]) or "Section"
         chapters.append({"start": round(t, 2), "label": mmss(t), "draft_title": title,
                          "seconds": round(end - t, 2)})
     ok = len(chapters) >= 3 and chapters[0]["start"] == 0 and all(c["seconds"] >= MIN for c in chapters)
@@ -69,7 +88,7 @@ def main():
     for c in chapters: print(f"  {c['label']} {c['draft_title']}")
     print(f"\n  {len(chapters)} chapters"
           f"{'' if ok else '  -- INVALID: YouTube needs 3+, a 00:00 first entry and 10s minimum each'}")
-    print("  Retitle every line before pasting. These are the topic words, not your words.\n")
+    print("  Check every line before pasting. These are drafts lifted from the narration.\n")
 
 if __name__ == "__main__":
     main()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""hookscore.py - score a YouTube hook before you waste a take on it.
+"""hookscore.py - score a YouTube hook before you spend a voiceover on it.
 
 Five properties, 0-100 each, and a verdict that is 60% the mean and 40% the weakest one. The
 weakest-link weighting is deliberate: a hook with four strong properties and one dead one is a hook

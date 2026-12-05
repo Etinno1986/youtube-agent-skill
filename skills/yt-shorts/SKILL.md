@@ -28,7 +28,9 @@ reject one without reading the whole transcript.
   replacement and run it through `../yt-script/hookscore.py`.
 - **On-screen text for the first two seconds**, different words from the spoken line.
 - **A loop point**: what the last line sets up so the first line answers it.
-- Vertical framing note - what gets cropped out of a 16:9 frame and whether that matters.
+- **Visuals for 9:16**: which of the long video's visuals survive a vertical crop, which need
+  re-generating at 9:16 (rewrite the `/yt-visuals` prompt with the new aspect), and a visual change
+  at least every 2-3 seconds - Shorts are paced faster than long-form.
 
 ## The gate
 

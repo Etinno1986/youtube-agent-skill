@@ -1,15 +1,15 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "youtube-agent-skill",
-  "description": "The YouTube agent skill pack for Claude",
-  "owner": { "name": "Jake Schincariol", "url": "https://opusjake.ai" },
+  "description": "The faceless YouTube agent skill pack for Claude",
+  "owner": { "name": "Etinno1986", "url": "https://github.com/Etinno1986" },
   "plugins": [
     {
-      "name": "youtube-agent",
-      "description": "Eleven Claude skills that run a YouTube channel, including a scored hook panel, a title and thumbnail linter, an edit decision list, a retention reader and a virality engine.",
+      "name": "faceless-youtube-agent",
+      "description": "Fourteen Claude skills for a faceless YouTube channel: voiceover-first scripts, b-roll and AI visual prompts, niche picking, a monetization-policy check, packaging, retention, Shorts and more.",
       "source": "./",
       "category": "productivity",
-      "homepage": "https://github.com/Jakeschincariol/youtube-agent-skill"
+      "homepage": "https://github.com/Etinno1986/youtube-agent-skill"
     }
   ]
 }

@@ -13,11 +13,12 @@ For a video aimed at the subscriber feed, say so and spend the effort on `/yt-pa
 
 ## Before you write
 
-1. Read `~/.claude/youtube/voice.md` if it exists. That is the user's voice profile: how they talk
-   on camera, the words they never use, who they are talking to, what they will not claim. If it
-   does not exist, ask for **three of their own videos**, read or transcribe them, infer the voice,
-   and write the file. A script in the wrong voice is worse than no script, because they have to
-   read it out loud.
+1. Read `~/.claude/youtube/voice.md` if it exists. That is the channel's narrator profile: how the
+   narrator sounds, the TTS voice or human voice actor used, the words the channel never uses, who
+   it is talking to, what it will not claim. If it does not exist, ask for **three videos the user
+   wants to sound like** (their own, or channels in the niche), read or transcribe them, infer the
+   voice, and write the file. On a faceless channel the narration IS the presenter, so a script in
+   the wrong voice is worse than no script.
 2. Never invent a number, a result or a source. If a figure would strengthen it and you do not have
    one, ask for it or write the line without it.
 

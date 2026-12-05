@@ -3,6 +3,7 @@
 
     python3 retention.py retention.csv
     python3 retention.py retention.csv --transcript transcript.srt   # names what was said at each drop
+    python3 retention.py retention.csv --duration 613   # video length in seconds, when the export is in %
     python3 retention.py retention.csv --json
 
 Get the file from Studio: Analytics -> a video -> Engagement -> the audience-retention chart ->
@@ -36,7 +37,8 @@ def main():
     a = sys.argv[1:]
     as_json = "--json" in a; a = [x for x in a if x != "--json"]
     tr = a[a.index("--transcript") + 1] if "--transcript" in a else None
-    files = [x for x in a if not x.startswith("--") and x != tr]
+    dval = a[a.index("--duration") + 1] if "--duration" in a else None
+    files = [x for x in a if not x.startswith("--") and x not in (tr, dval)]
     if not files or not os.path.exists(files[0]): print(__doc__); sys.exit(1)
     rows = load_csv(files[0])
     if len(rows) < 8: print("could not read at least 8 data points from that csv"); sys.exit(1)
@@ -59,6 +61,7 @@ def main():
     cliffs = [{"from": round(a1, 2), "to": round(b1, 2), "lost": round(d, 2),
                "at_seconds": round(at(a1), 1) if (not pct_axis or dur) else None}
               for _, a1, b1, d in drops[:5] if d > 0.8]
+    cliffs.sort(key=lambda c: c["from"])   # picked by steepness, shown in the order they happen
     mid = [d for d, x0, _, _ in [(r[0], r[1], r[2], r[3]) for r in drops] if x0 > cutoff]
     slide = sum(mid) / len(mid) if mid else 0
     said = {}
@@ -80,10 +83,14 @@ def main():
     print(f"              under 25 is healthy for this length. Fix the first line before anything else.\n")
     print("  CLIFFS      the moments people actually left")
     for c in cliffs:
-        where = f"{c['at_seconds']:.0f}s" if c["at_seconds"] is not None else f"{c['from']}"
+        where = (f"{c['at_seconds']:.0f}s" if c["at_seconds"] is not None
+                 else f"{c['from']:g}%" if pct_axis else f"{c['from']:g}s")
         print(f"    -{c['lost']:5.1f}%  at {where:>8}" + (f"   \"{said.get(str(c['from']),'')}\"" if said else ""))
     if not cliffs: print("    none steeper than 0.8% - the loss is all slide, not moments")
-    print(f"\n  SLIDE       {slide:.3f}% per unit across the middle")
+    if pct_axis and not dur:
+        print("    (positions are % of the video - pass --duration to get seconds)")
+    unit = "second" if (not pct_axis) else "1% of runtime"
+    print(f"\n  SLIDE       {slide:.3f}% lost per {unit} across the middle")
     print( "              a flat slide is pacing, not content. Cut the middle, do not rewrite it.\n")
 
 if __name__ == "__main__":

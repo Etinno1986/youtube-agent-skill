@@ -23,12 +23,14 @@ sits in the description doing nothing:
 
 The tool checks all three and tells you when a list is invalid rather than letting you paste it.
 
-## Retitle every line
+## Check every line
 
-`chapters.py` finds the BOUNDARIES well - it scores the pauses you actually took by how much the
-vocabulary shifts across them. The titles it emits are the topic words, and they are a draft. A
-chapter called "Thumbnails Titles Packaging" is a placeholder. Rewrite each one as the promise of
-that section, in the user's voice, three to five words.
+`chapters.py` finds the BOUNDARIES well - it scores the pauses by how much the vocabulary shifts
+across them. Each draft title is the section's own opening sentence with the transition words
+("first", "next", "let's talk about") and filler stripped, falling back to topic words when that
+sentence is too short. They are drafts. Rewrite each one as the promise of that section, in the
+channel's voice, three to five words. On a faceless channel the section headers from the
+`/yt-script` beats are usually the best starting point.
 
 Chapters are also a retention diagnostic: if a section cannot be named in five words, it is two
 sections or it is filler.
