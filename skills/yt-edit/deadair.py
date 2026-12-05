@@ -8,6 +8,7 @@ Finds three things and prints the cuts as a list you can act on, newest problem 
   DEAD    gaps between spoken cues longer than the floor
   FILLER  cues that are only filler ("um", "so yeah", "basically")
   REPEAT  a sentence restarted - the second take of the same opening
+  RETAKE  a spoken restart ("let me start that again", "scratch that") and the take before it
 
 WHAT IT DOES NOT DO. It does not cut the file. It prints an EDL, the total it would remove, and the
 runtime you would land on, and you apply it in whatever editor you use. Nothing here touches media.
@@ -38,6 +39,10 @@ def load(path):
             cur[2].append(line.strip())
     return [(a, b, " ".join(t)) for a, b, t in cues if t]
 
+# Spoken retake markers. Whatever came right before one of these is the take being thrown away.
+RETAKE = re.compile(r"\b(let me (start|say|do|try) (that|this|it) (again|over)|let me redo|start (that|this) again|"
+                    r"take two|one more time|scratch that|from the top|sorry,? (let me|i'll) (start|say))\b", re.I)
+
 def norm(t): return re.sub(r"[^a-z ]", "", t.lower()).split()
 
 def main():
@@ -62,7 +67,15 @@ def main():
         # A restart is compared against the last cue that was actually SPEECH. Comparing against
         # the literal previous cue misses every retake with an "um" between the two attempts, which
         # is most of them.
-        if t.strip() and not FILLER_ONLY.match(t):
+        if RETAKE.search(t):
+            # the marker cue itself goes, and so does the last real speech before it
+            cuts.append({"kind": "RETAKE", "start": s, "end": e, "why": t.strip()[:48]})
+            j = i - 1
+            while j >= 0 and FILLER_ONLY.match(cues[j][2]): j -= 1
+            if j >= 0:
+                cuts.append({"kind": "RETAKE", "start": cues[j][0], "end": cues[j][1],
+                             "why": "abandoned take before the restart"})
+        elif t.strip() and not FILLER_ONLY.match(t):
             j = i - 1
             while j >= 0 and (FILLER_ONLY.match(cues[j][2]) or not cues[j][2].strip()): j -= 1
             if j >= 0:

@@ -111,7 +111,8 @@
    "example": "Why do your videos die at 30 seconds when the topic is fine?",
    "fails_when": "Must be the viewer's question, not yours. Pull it from your own comments.",
    "match": [
-    "^(why|how|what|when|should|can|do|does|is)\\b",
+    "^(why|what|when|should|can|do|does|did|is|are|will)\\b",
+    "^how (do|does|did|can|to|much|many|long|often|is|are|come)\\b",
     "\\?\\s*$"
    ]
   },

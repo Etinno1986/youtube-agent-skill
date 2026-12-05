@@ -1,10 +1,10 @@
 {
-  "name": "youtube-agent",
-  "description": "Eleven Claude skills that run a YouTube channel: scripts off 21 hook formulas with a scored hook, title and thumbnail linted as one pairing, an edit decision list from your transcript, a retention reader that finds the exact moments people leave, a Shorts cutter, chapters, search, comments, the weekly plan, a channel audit, and a virality engine that ranks your niche by outlier multiple rather than by channel size.",
-  "version": "1.0.0",
-  "author": { "name": "Jake Schincariol", "url": "https://opusjake.ai" },
-  "homepage": "https://github.com/Jakeschincariol/youtube-agent-skill",
-  "repository": "https://github.com/Jakeschincariol/youtube-agent-skill",
+  "name": "faceless-youtube-agent",
+  "description": "Fourteen Claude skills that run a faceless YouTube channel: voiceover-first scripts off 21 hook formulas with a scored hook, a b-roll and AI visual shot list, niche picking on evidence, a check against YouTube's inauthentic-content and reused-content rules, title and thumbnail linted as one pairing, a voiceover edit list, a retention reader, Shorts, chapters, search, comments, the weekly plan, a channel audit, and an outlier finder.",
+  "version": "2.0.0",
+  "author": { "name": "Etinno1986", "url": "https://github.com/Etinno1986" },
+  "homepage": "https://github.com/Etinno1986/youtube-agent-skill",
+  "repository": "https://github.com/Etinno1986/youtube-agent-skill",
   "license": "MIT",
-  "keywords": ["youtube", "shorts", "retention", "thumbnails", "titles", "content", "video", "seo"]
+  "keywords": ["youtube", "faceless", "voiceover", "b-roll", "ai-visuals", "shorts", "retention", "thumbnails", "titles", "niche", "monetization"]
 }
